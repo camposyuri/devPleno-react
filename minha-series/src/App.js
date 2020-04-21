@@ -1,32 +1,32 @@
-import React, { useState, useEffect } from 'react';
-import Header from './components/Header/';
-import Home from './components/Home/';
-import Generos from './components/Generos/';
-import NovoGenero from './components/NovoGenero/';
-import EditarGenero from './components/EditarGenero/';
-import axios from 'axios';
-import { BrowserRouter as Router, Route } from 'react-router-dom';
+import React from "react";
+import Header from "./components/Header/";
+import Home from "./components/Home/";
+import Generos from "./components/Generos/";
+import NovoGenero from "./components/NovoGenero/";
+import EditarGenero from "./components/EditarGenero/";
+import Series from "./components/Series/";
+import NovaSerie from "./components/NovaSerie";
+import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
+import InfoSerie from "./components/InfoSerie";
 
 const App = () => {
-  // const [data, setData] = useState({});
-
-  // useEffect(() => {
-  //   axios.get('/api').then(res => {
-  //     setData(res.data);
-  //   });
-  // }, []);
 
   return (
     <>
       <Router>
         <Header />
-        <Route path='/' exact component={Home} />
-        <Route path='/generos/novo' component={NovoGenero} />
-        <Route path='/generos/:id' component={EditarGenero} />
-        <Route path='/generos' exact component={Generos} />
+        <Switch>
+          <Route path="/" exact component={Home} />
+          <Route path="/generos" exact component={Generos} />
+          <Route path="/generos/novo" exact component={NovoGenero} />
+          <Route path="/generos/:id" exact component={EditarGenero} />
+          <Route path="/series" exact component={Series} />
+          <Route path="/series/novo" exact component={NovaSerie} />
+          <Route path="/series/:id" exact component={InfoSerie} />
+        </Switch>
       </Router>
     </>
   );
-}
+};
 
 export default App;
