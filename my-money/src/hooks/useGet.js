@@ -1,5 +1,5 @@
-import { useEffect, useReducer } from 'react';
-import axios from 'axios';
+import { useEffect, useReducer } from "react";
+import axios from "axios";
 
 // Função pura
 const reducer = (state, action) => {
