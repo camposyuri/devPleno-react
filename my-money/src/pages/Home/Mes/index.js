@@ -1,5 +1,6 @@
 import React from "react";
-import Rest from "./rest/rest";
+import { Link } from "react-router-dom";
+import Rest from "../../../utils/rest";
 
 const baseURL = "https://mymoney-devyuri.firebaseio.com/";
 const { useGet } = Rest(baseURL);
@@ -27,7 +28,9 @@ const Meses = () => {
             {Object.keys(data.data).map(mes => {
               return (
                 <tr key={mes}>
-                  <td>{mes}</td>
+                  <td>
+                    <Link to={`movimentacoes/${mes}`}>{mes}</Link>
+                  </td>
                   <td>{data.data[mes].previsao_entrada}</td>
                   <td>{data.data[mes].entradas}</td>
                   <td>{data.data[mes].previsao_saida}</td>

@@ -1,34 +1,20 @@
 import React from "react";
-import Rest from "./rest/rest";
+import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
 import Header from "./components/Header/";
-import Meses from "./Meses";
-import AdicionarMes from "./AdicionarMes";
-
-const baseURL = "https://mymoney-devyuri.firebaseio.com/";
-// const { useGet, usePost, useDelete } = Rest(baseURL);
+import Home from "./pages/Home";
+import Movimentacoes from "./pages/Movimentacoes";
 
 const App = () => {
-  // Acessando minha api - com um hooks personalizado
-  // const data = useGet("movimentacoes/2020-04");
-  // const data = useGet("meses");
-  // const [postData, post] = usePost("movimentacoes/2020-04");
-  // const [deleteData, remove] = useDelete();
-
-  const saveNew = () => {
-    // post({ valor: 1205, descricao: "OTARIO" });
-  };
-
-  const doRemove = () => {
-    // remove("movimentacoes/2020-04/-M675cxjSYjmd3gtzaWw");
-  };
   return (
-    <div>
-      <Header />
-      <div className="container">
-        <AdicionarMes />
-        <Meses />
+    <Router>
+      <div>
+        <Header />
+        <Switch>
+          <Route path="/" exact component={Home} />
+          <Route path="/movimentacoes/:data" component={Movimentacoes} />
+        </Switch>
       </div>
-    </div>
+    </Router>
   );
 };
 
