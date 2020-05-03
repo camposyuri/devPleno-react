@@ -1,13 +1,14 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const Header = () => {
   return (
     <>
       <nav className="navbar navbar-dark bg-dark">
         <div className="container">
-          <a href="#" className="navbar-brand">
+          <Link to="/" className="navbar-brand">
             MyMoney
-          </a>
+          </Link>
         </div>
       </nav>
     </>
