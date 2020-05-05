@@ -55,9 +55,9 @@ const Movimentacoes = ({ match }) => {
   return (
     <div className="container">
       <h1>Movimentações</h1>
-      {!dataMeses.loading && (
+      {!dataMeses.loading && dataMeses.data && (
         <div>
-          Previsão entrada: {dataMeses.data.previsao_entrada}
+          <span> Previsão entrada: {dataMeses.data.previsao_entrada}</span>
           <input type="text" onBlur={alterarPrevisaoEntrada} /> / Previsão
           saida: {dataMeses.data.previsao_saida}{" "}
           <input type="text" onBlur={alterarPrevisaoSaida} /> <br />
