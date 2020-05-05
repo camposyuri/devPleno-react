@@ -9,24 +9,26 @@ const Movimentacoes = ({ match }) => {
   const [postData, salvar] = usePost(`movimentacoes/${match.params.data}`);
   const [removerData, remover] = useDelete();
   const [descricao, setDescricao] = useState("");
-  const [valor, setValor] = useState(0.0);
+  const [valor, setValor] = useState("");
 
   const onChangeDescricao = e => {
     setDescricao(e.target.value);
   };
 
   const onChangeValue = e => {
-    setValor(parseFloat(e.target.value));
+    setValor(e.target.value);
   };
 
   const salvarMov = async () => {
-    await salvar({
-      descricao,
-      valor
-    });
-    setDescricao("");
-    setValor(0);
-    data.refetch();
+    if (!isNaN(valor) && valor.search(/^[-]?\d+(\.)?\d+?$/) >= 0) {
+      await salvar({
+        descricao,
+        valor: parseFloat(valor)
+      });
+      setDescricao("");
+      setValor(0);
+      data.refetch();
+    }
   };
 
   const removerMov = async id => {
@@ -50,9 +52,14 @@ const Movimentacoes = ({ match }) => {
               return (
                 <tr key={movimentacao}>
                   <td>{data.data[movimentacao].descricao}</td>
-                  <td>
+                  <td className="text-right">
                     {data.data[movimentacao].valor}{" "}
-                    <button onClick={() => removerMov(movimentacao)}>-</button>
+                    <button
+                      className="btn btn-danger "
+                      onClick={() => removerMov(movimentacao)}
+                    >
+                      -
+                    </button>
                   </td>
                 </tr>
               );
@@ -68,7 +75,9 @@ const Movimentacoes = ({ match }) => {
             </td>
             <td>
               <input type="text" value={valor} onChange={onChangeValue} />
-              <button onClick={salvarMov}>+</button>
+              <button className="btn btn-success" onClick={salvarMov}>
+                +
+              </button>
             </td>
           </tr>
         </tbody>
