@@ -2,11 +2,12 @@ import React, { useState } from "react";
 import Rest from "../../utils/rest";
 
 const baseURL = "https://mymoney-devyuri.firebaseio.com/";
-const { useGet, usePost, useDelete } = Rest(baseURL);
+const { useGet, usePost, useDelete, usePatch } = Rest(baseURL);
 
 const Movimentacoes = ({ match }) => {
   const data = useGet(`movimentacoes/${match.params.data}`);
   const dataMeses = useGet(`meses/${match.params.data}`);
+  const [dataPatch, patch] = usePatch();
   const [postData, salvar] = usePost(`movimentacoes/${match.params.data}`);
   const [removerData, remover] = useDelete();
   const [descricao, setDescricao] = useState("");
@@ -43,13 +44,23 @@ const Movimentacoes = ({ match }) => {
     }, 3000);
   };
 
+  const alterarPrevisaoEntrada = e => {
+    patch(`meses/${match.params.data}`, { previsao_entrada: e.target.value });
+  };
+
+  const alterarPrevisaoSaida = e => {
+    patch(`meses/${match.params.data}`, { previsao_saida: e.target.value });
+  };
+
   return (
     <div className="container">
       <h1>Movimentações</h1>
       {!dataMeses.loading && (
         <div>
-          Previsão entrada: {dataMeses.data.previsao_entrada} / Previsão saida:{" "}
-          {dataMeses.data.previsao_saida} <br />
+          Previsão entrada: {dataMeses.data.previsao_entrada}
+          <input type="text" onBlur={alterarPrevisaoEntrada} /> / Previsão
+          saida: {dataMeses.data.previsao_saida}{" "}
+          <input type="text" onBlur={alterarPrevisaoSaida} /> <br />
           Entradas: {dataMeses.data.entradas} / Saídas: {dataMeses.data.saidas}{" "}
         </div>
       )}
