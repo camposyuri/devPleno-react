@@ -1,11 +1,39 @@
-import React from "react";
+import React, { useState } from "react";
 import Rest from "../../utils/rest";
 
 const baseURL = "https://mymoney-devyuri.firebaseio.com/";
-const { useGet } = Rest(baseURL);
+const { useGet, usePost, useDelete } = Rest(baseURL);
 
 const Movimentacoes = ({ match }) => {
   const data = useGet(`movimentacoes/${match.params.data}`);
+  const [postData, salvar] = usePost(`movimentacoes/${match.params.data}`);
+  const [removerData, remover] = useDelete();
+  const [descricao, setDescricao] = useState("");
+  const [valor, setValor] = useState(0.0);
+
+  const onChangeDescricao = e => {
+    setDescricao(e.target.value);
+  };
+
+  const onChangeValue = e => {
+    setValor(parseFloat(e.target.value));
+  };
+
+  const salvarMov = async () => {
+    await salvar({
+      descricao,
+      valor
+    });
+    setDescricao("");
+    setValor(0);
+    data.refetch();
+  };
+
+  const removerMov = async id => {
+    await remover(`movimentacoes/${match.params.data}/${id}`);
+    data.refetch();
+  };
+
   return (
     <div className="container">
       <h1>Movimentações</h1>
@@ -20,12 +48,29 @@ const Movimentacoes = ({ match }) => {
           {data.data &&
             Object.keys(data.data).map(movimentacao => {
               return (
-                <tr>
+                <tr key={movimentacao}>
                   <td>{data.data[movimentacao].descricao}</td>
-                  <td>{data.data[movimentacao].valor}</td>
+                  <td>
+                    {data.data[movimentacao].valor}{" "}
+                    <button onClick={() => removerMov(movimentacao)}>-</button>
+                  </td>
                 </tr>
               );
             })}
+
+          <tr>
+            <td>
+              <input
+                type="text"
+                value={descricao}
+                onChange={onChangeDescricao}
+              />
+            </td>
+            <td>
+              <input type="text" value={valor} onChange={onChangeValue} />
+              <button onClick={salvarMov}>+</button>
+            </td>
+          </tr>
         </tbody>
       </table>
     </div>
