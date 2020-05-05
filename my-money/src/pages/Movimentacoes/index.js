@@ -6,6 +6,7 @@ const { useGet, usePost, useDelete } = Rest(baseURL);
 
 const Movimentacoes = ({ match }) => {
   const data = useGet(`movimentacoes/${match.params.data}`);
+  const dataMeses = useGet(`meses/${match.params.data}`);
   const [postData, salvar] = usePost(`movimentacoes/${match.params.data}`);
   const [removerData, remover] = useDelete();
   const [descricao, setDescricao] = useState("");
@@ -28,17 +29,30 @@ const Movimentacoes = ({ match }) => {
       setDescricao("");
       setValor(0);
       data.refetch();
+      setTimeout(() => {
+        dataMeses.refetch();
+      }, 3000);
     }
   };
 
   const removerMov = async id => {
     await remover(`movimentacoes/${match.params.data}/${id}`);
     data.refetch();
+    setTimeout(() => {
+      dataMeses.refetch();
+    }, 3000);
   };
 
   return (
     <div className="container">
       <h1>Movimentações</h1>
+      {!dataMeses.loading && (
+        <div>
+          Previsão entrada: {dataMeses.data.previsao_entrada} / Previsão saida:{" "}
+          {dataMeses.data.previsao_saida} <br />
+          Entradas: {dataMeses.data.entradas} / Saídas: {dataMeses.data.saidas}{" "}
+        </div>
+      )}
       <table className="table">
         <thead>
           <tr>
