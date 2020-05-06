@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Rest from "../../utils/rest";
+import { Redirect } from "react-router-dom";
 
 const baseURL = "https://mymoney-devyuri.firebaseio.com/";
 const { useGet, usePost, useDelete, usePatch } = Rest(baseURL);
@@ -51,6 +52,10 @@ const Movimentacoes = ({ match }) => {
   const alterarPrevisaoSaida = e => {
     patch(`meses/${match.params.data}`, { previsao_saida: e.target.value });
   };
+
+  if (data.error === "Permission denied") {
+    return <Redirect to="/login" />;
+  }
 
   return (
     <div className="container">
