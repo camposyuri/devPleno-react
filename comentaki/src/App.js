@@ -33,10 +33,24 @@ const useDatabasePush = (endpoint) => {
   return [status, save];
 };
 
+const Time = ({ timestamp }) => {
+  const date = new Date(timestamp);
+  const hours = date.getHours();
+  const minutes = "0" + date.getMinutes();
+  const seconds = "0" + date.getSeconds();
+  const day = "0" + (date.getDay() + 1);
+  const month = "0" + (date.getMonth() + 1);
+  const year = date.getFullYear();
+
+  return `${day.substr(-2)}/${month.substr(
+    -2
+  )}/${year} ${hours}:${minutes.substr(-2)}:${seconds.substr(-2)}`;
+};
 const Comment = ({ comment }) => {
   return (
     <div>
-      {comment.content} por: {comment.user.name}
+      {comment.content} por: {comment.user.name} em:{" "}
+      <Time timestamp={comment.createdAt} />
     </div>
   );
 };
@@ -56,25 +70,40 @@ const Comments = () => {
   });
 };
 
-const App = () => {
+const NewComment = (props) => {
   const [, save] = useDatabasePush("comments");
+  const [comment, setComment] = useState("");
+
+  const createCommet = () => {
+    if (comment !== "") {
+      save({
+        content: comment,
+        createdAt: firebase.database.ServerValue.TIMESTAMP,
+        user: {
+          id: "1",
+          name: "Yuri",
+        },
+      });
+      setComment("");
+    }
+  };
 
   return (
     <>
+      <textarea
+        value={comment}
+        onChange={(e) => setComment(e.target.value)}
+      ></textarea>
+      <button onClick={createCommet}>Comentar</button>
+    </>
+  );
+};
+
+const App = () => {
+  return (
+    <>
+      <NewComment />
       <Comments />
-      <button
-        onClick={() => {
-          save({
-            content: "Olá aqui é meu comentário",
-            user: {
-              id: "1",
-              name: "Yuri",
-            },
-          });
-        }}
-      >
-        Toggle
-      </button>
     </>
   );
 };
