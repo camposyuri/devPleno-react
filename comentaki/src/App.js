@@ -1,0 +1,13 @@
+import React from "react";
+import firebase from "./firebase";
+
+const ref = firebase.database().ref("test");
+ref.on("value", (snapshot) => {
+  console.log(snapshot.val());
+});
+
+const App = () => {
+  return <div></div>;
+};
+
+export default App;
