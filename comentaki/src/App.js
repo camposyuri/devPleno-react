@@ -1,6 +1,23 @@
 import React, { useState, useEffect } from "react";
 import firebase from "./firebase";
 
+/*
+firebase
+  .auth()
+  .createUserWithEmailAndPassword("yurinapoleao@devyuri.com", "abc123")
+  .then((user) => {
+    user.displayName = "Yuri Campos";
+    firebase.auth().updateCurrentUser(user);
+  });
+*/
+
+firebase.auth().onAuthStateChanged((user) => {
+  if (user) {
+    console.log(user.displayName);
+    user.updateProfile({ displayName: "Yuri Campos" });
+  }
+});
+
 const useDatabase = (endpoint) => {
   const [data, setData] = useState({});
 
