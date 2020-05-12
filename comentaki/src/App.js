@@ -33,34 +33,44 @@ const useDatabasePush = (endpoint) => {
   return [status, save];
 };
 
-const Comments = ({ toggle }) => {
-  const endpoint = toggle ? "test" : "test/a";
-  const data = useDatabase(endpoint);
+const Comment = ({ comment }) => {
   return (
-    <>
-      <pre>{JSON.stringify(data)}</pre>
-    </>
+    <div>
+      {comment.content} por: {comment.user.name}
+    </div>
   );
 };
 
-const A = () => {
-  const data = useDatabase("test/b");
-  return <pre>{JSON.stringify(data)}</pre>;
+const Comments = () => {
+  const data = useDatabase("comments");
+  if (!data) {
+    return <p>Nenhum comentário enviado até um momento.</p>;
+  }
+  // Retornando meus id
+  const ids = Object.keys(data);
+  if (ids.length === 0) {
+    return <p>Carregando...</p>;
+  }
+  return ids.map((id) => {
+    return <Comment key={id} comment={data[id]} />;
+  });
 };
 
 const App = () => {
-  const [toggle, setToggle] = useState(true);
-  const [status, save] = useDatabasePush("test");
+  const [, save] = useDatabasePush("comments");
 
   return (
     <>
-      Status: {status}
-      <Comments toggle={toggle} />
-      <A />
+      <Comments />
       <button
         onClick={() => {
-          setToggle(!toggle);
-          save({ valor: 1, b: 2 });
+          save({
+            content: "Olá aqui é meu comentário",
+            user: {
+              id: "1",
+              name: "Yuri",
+            },
+          });
         }}
       >
         Toggle
