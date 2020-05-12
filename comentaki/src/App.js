@@ -17,6 +17,22 @@ const useDatabase = (endpoint) => {
   return data;
 };
 
+const useDatabasePush = (endpoint) => {
+  const [status, setStatus] = useState("");
+
+  const save = (data) => {
+    const ref = firebase.database().ref(endpoint);
+    ref.push(data, (err) => {
+      if (err) {
+        setStatus("ERROR");
+      } else {
+        setStatus("SUCCESS");
+      }
+    });
+  };
+  return [status, save];
+};
+
 const Comments = ({ toggle }) => {
   const endpoint = toggle ? "test" : "test/a";
   const data = useDatabase(endpoint);
@@ -34,12 +50,21 @@ const A = () => {
 
 const App = () => {
   const [toggle, setToggle] = useState(true);
+  const [status, save] = useDatabasePush("test");
 
   return (
     <>
+      Status: {status}
       <Comments toggle={toggle} />
       <A />
-      <button onClick={() => setToggle(!toggle)}>Toggle</button>
+      <button
+        onClick={() => {
+          setToggle(!toggle);
+          save({ valor: 1, b: 2 });
+        }}
+      >
+        Toggle
+      </button>
     </>
   );
 };
