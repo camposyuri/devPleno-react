@@ -4,6 +4,7 @@ import Comments from "./Comments";
 import CreateUser from "./CreateUser";
 import UserInfo from "./UserInfo";
 import { AuthProvider } from "./auth";
+import SignInUser from "./SignInUser";
 
 const App = () => {
   return (
@@ -13,6 +14,7 @@ const App = () => {
         <Comments />
         <CreateUser />
         <UserInfo />
+        <SignInUser />
       </AuthProvider>
     </>
   );
