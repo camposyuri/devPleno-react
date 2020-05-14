@@ -1,8 +1,9 @@
 import React from "react";
 import NewComment from "./NewComment";
 import Comments from "./Comments";
-import { AuthProvider } from "./auth";
 import CreateUser from "./CreateUser";
+import UserInfo from "./UserInfo";
+import { AuthProvider } from "./auth";
 
 const App = () => {
   return (
@@ -11,6 +12,7 @@ const App = () => {
         <NewComment />
         <Comments />
         <CreateUser />
+        <UserInfo />
       </AuthProvider>
     </>
   );
