@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./App.css";
 import InputMask from "react-text-mask";
+import createNumberMask from "text-mask-addons/dist/createNumberMask";
 
 const InputCEP = (props) => {
   const mask = [/\d/, /\d/, /\d/, /\d/, /\d/, "-", /\d/, /\d/, /\d/];
@@ -41,10 +42,52 @@ const InputPlaca = (props) => {
   );
 };
 
+const InputCelular = (props) => {
+  const mask = [
+    "(",
+    /\d/,
+    /\d/,
+    ")",
+    " ",
+    /[9]/,
+    /\d/,
+    /\d/,
+    /\d/,
+    /\d/,
+    "-",
+    /\d/,
+    /\d/,
+    /\d/,
+    /\d/,
+  ];
+  return (
+    <>
+      <InputMask guide mask={mask} {...props} />
+    </>
+  );
+};
+
+const InputBRL = (props) => {
+  const mask = createNumberMask({
+    prefix: "R$ ",
+    suffix: "",
+    thousandsSeparatorSymbol: ".",
+    allowDecimal: true,
+    decimalSymbol: ",",
+    requireDecimal: true,
+  });
+  return (
+    <>
+      <InputMask guide mask={mask} {...props} />
+    </>
+  );
+};
+
 function App() {
   const [cep, setCEP] = useState("");
   const [cpf, setCPF] = useState("");
   const [placa, setPlaca] = useState("");
+  const [celular, setCelular] = useState("");
 
   return (
     <div>
@@ -68,6 +111,15 @@ function App() {
       />
       <br />
       Placa: {placa}
+      <br />
+      <InputCelular
+        placeholder="(99) 99999-9999"
+        onChange={(evt) => setCelular(evt.target.value)}
+      />
+      <br />
+      Celular: {celular}
+      <br />
+      <InputBRL />
     </div>
   );
 }
