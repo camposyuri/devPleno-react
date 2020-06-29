@@ -1,5 +1,6 @@
 import React from "react";
 import Counter from "./Counter";
+import DisplayCounter from "./DisplayCounter";
 import counterReducer from "./reducer";
 import { createStore } from "redux";
 import { Provider } from "react-redux";
@@ -11,6 +12,7 @@ function App() {
     <Provider store={store}>
       <div>
         <Counter />
+        <DisplayCounter />
       </div>
     </Provider>
   );
